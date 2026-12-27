@@ -19,13 +19,35 @@ article{padding:25px 6% 70px}
 @media(max-width:850px){main{height:calc(100dvh - 108px)}#modes{height:47px;gap:2px}#modes small{display:none}#modes button{font-size:13px;padding:0 8px}.tools button{width:27px}#saved{display:none}article{padding:18px}}
 @media(max-width:530px){#modes button{padding:0 6px;font-size:12px}#modes{padding:0 3px;justify-content:space-around}.tools button{width:7.6%}.tools{padding:6px 3px}.tools svg{width:16px}}
 @media(max-width:359px){#modes{justify-content:start}.label svg{display:none}}
+
+#showStyles{background:#e0f2ea;border-color:#b5dbca;color:#006644;font-weight:600}
+#gallery{width:min(900px,96vw);max-height:90dvh;padding:20px}
+#gallery h3{display:flex;justify-content:space-between;align-items:center}
+#gallery h4{margin:10px 0 2px}
+#gallery button{margin:0}
+#looks,#extras{display:grid;gap:10px;margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+#looks{grid-template-columns:repeat(5,minmax(0,1fr))}
+#looks button,#extras button{display:block;height:auto;padding:6px 6px 9px;overflow:hidden;white-space:normal;line-height:1.6}
+#looks button[aria-pressed=true]{outline:2px solid var(--g);outline-offset:-2px}
+#looks small{display:block;font-size:11px}
+#looks button>div,#extras button>div{height:112px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin-bottom:6px;border-radius:5px;pointer-events:none}
+#looks button>div>*{margin:5px auto!important;font-size:14px!important;width:94%}
+#looks h2 span{font-size:12px!important}#looks button>div>section{white-space:nowrap;zoom:.84}#looks button>div>section>span{margin:0 3px!important}
+#looks hr{border:0;border-top:1px solid #abbfb5}
+#extras button>div{height:96px;background:#f7f8f6}
+#extras button>div>*{width:90%;margin:0!important}
+#extras button:nth-child(n+4)>div>*{zoom:.67;max-width:260px}
+#extras button:last-child>div>*{width:180px;padding:6px!important}
+@media(max-width:800px){#looks,#extras{grid-template-columns:repeat(2,minmax(0,1fr))}#gallery{padding:12px}#looks small{font-size:10px}#showStyles{font-size:13px}#showStyles svg{display:none}}
+@media(max-width:480px){header .mark{display:none}header .main svg{display:none}header button{padding:0 5px}header .row{gap:4px}header .main{padding:0 6px}header{padding:0 5px}.brand{font-size:14px!important}}
+@media(max-width:360px){header .brand{font-size:12px!important}header .main{font-size:12px}header .row{gap:1px}header button{padding:0 3px}}
 </style>
 <header><div class="row"><div class="mark"><svg class="lucide lucide-feather" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z" /> <path d="M16 8 2 22" /> <path d="M17.488 15H9" /> </svg></div><b class="brand">中大寒招</b><span class="sep"></span><small>公众号 Markdown 编辑器</small></div>
-<div class="row"><button id="mobile">预览</button><button id="imp" title="导入 Markdown"><svg class="lucide lucide-upload" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> </svg>导入</button><button id="exp" title="导出文件"><svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>导出</button><button class="main" id="copy"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg>复制到公众号</button></div></header>
+<div class="row"><button id="mobile">预览</button><button id="showStyles"><svg class="lucide lucide-palette" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg>样式库</button><button id="imp" title="导入 Markdown"><svg class="lucide lucide-upload" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> </svg>导入</button><button id="exp" title="导出文件"><svg class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>导出</button><button class="main" id="copy"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </svg>复制到公众号</button></div></header>
 <nav id="modes" aria-label="分稿编辑"><small>每种稿件单独保存</small></nav>
 <dialog id="parts"><h3>插入推文组件</h3><p>两张图片写在相邻两行可并排显示。选中文字后点击组件即可套用。也可以直接插入示例，修改 @ 标记下的内容，空行结束。</p><div id="grid"></div><button onclick="this.parentNode.close()">关闭</button></dialog>
 <input id="asset" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-<main><section class="pane left"><div class="bar"><div class="row label"><svg class="lucide lucide-square-pen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </svg>Markdown</div><span class="row" id="saved"></span><div class="row"><button id="local"><svg class="lucide lucide-images" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /> </svg>本地图片</button><button id="insert"><svg class="lucide lucide-blocks" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /> </svg>组件</button></div></div>
+<dialog id="gallery"><h3>样式库<button class="plain" aria-label="关闭样式库" onclick="this.parentElement.parentElement.close()"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></h3><h4>整篇套用</h4><small>切换标题、配图边框、导语和分隔线，保留当前文字。</small><div id="looks"></div><h4>单独插入</h4><small>点选下方元素，插入到光标所在位置。</small><div id="extras"></div></dialog><main><section class="pane left"><div class="bar"><div class="row label"><svg class="lucide lucide-square-pen" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /> </svg>Markdown</div><span class="row" id="saved"></span><div class="row"><button id="local"><svg class="lucide lucide-images" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /> </svg>本地图片</button><button id="insert"><svg class="lucide lucide-blocks" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /> </svg>组件</button></div></div>
 <div class="row tools" id="tools"></div>
 <div class="field"><pre id="ink" aria-hidden="true"></pre><textarea id="src" aria-label="Markdown 正文" spellcheck="false" placeholder="在这里输入 Markdown…"></textarea></div>
 <footer><span id="count"></span><span>Markdown</span></footer></section>
@@ -282,9 +304,116 @@ const key='sysu.ed.2.',read=k=>{try{return JSON.parse(localStorage.getItem(key+k
 let kind=read('last');if(!Object.hasOwn(drafts,kind))kind='qa';
 let old;try{old=JSON.parse(localStorage.getItem('sysu.wx.1'))}catch{}
 if(old&&old[0]!==sample&&!read('blank')&&!read('last'))kind='blank';
+const looks={
+ cards:['纸牌课堂','#164e42','#bc3b30','#faf5e8','♣','纸牌角标 · 牌面问答'],
+ kapok:['木棉花信','#9c3127','#d45e39','#fff3ec','✿','木棉花枝 · 信笺摘句'],
+ leaf:['榕荫书页','#1a664d','#967339','#f2f6e9','❧','榕叶花边 · 书签小节'],
+ blue:['湾区车票','#174e83','#ce5a2a','#ecf5fb','✈','邮票齿边 · 车票场次'],
+ plain:['原版简洁','#00694e','#64766c','#f4f6f6','¶','保留原始排版']
+};
+const motifs={'牌阵':'♠　♥　♣　♦','花枝':'木棉','叶脉':'榕树','车票':'深圳站 · 返校专场\n时间｜〔月日〕\n地点｜〔教室〕','便签':'把想记住的一句话写在这里。','拍立得':'![照片](cards.jpg)\n图说 · 摄影者'};
+let look='cards';
+const ornaments={};
+function botanical(leaf){
+ if(ornaments[leaf])return ornaments[leaf];
+ const cv=document.createElement('canvas');cv.width=560;cv.height=148;
+ const g=cv.getContext('2d');g.scale(2,2);
+ function path(d,fill,stroke,w=1){const p=new Path2D(d);if(fill){g.fillStyle=fill;g.fill(p)}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke(p)}}
+ function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
+ function petal(x,y,a,s,c){
+ g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);
+ path('M0 0Q-12 -11 -1 -31 Q12 -12 0 0',c);path('M0 0L-1 -23',null,'#e3ddb1',.7);g.restore()
+ }
+ function flower(x,y,s){
+ g.save();g.translate(x,y);g.scale(s,s);
+ for(let i=0;i<5;i++){g.rotate(1.2566);path('M0 2 C-5 -5 -17 -19 -9 -25 Q-7 -30 -3 -28 Q4 -33 9 -26 C15 -18 6 -8 0 2',i%2?'#c43022':'#ed542e');path('M0 1Q-7 -10 -5 -22L2 -9 6 -21Q7 -6 0 1','#fb7941')}
+ dot(0,0,7,'#85221c');for(let i=0;i<16;i++){g.rotate(.3927);dot(i%2?4:9,0,1.1,'#fbd68e')}g.restore()
+ }
+ for(let sign of [-1,1]){g.save();g.translate(140,38);g.scale(sign,1);
+ path('M6 1Q35 -1 55 7T135 -2M69 9L104 -12M29 3L56 -20',null,leaf?'#425d3a':'#744834',1.5);
+ for(let [i,a] of [[34,-.28],[49,1.16],[65,2.24],[82,.12],[95,1.01],[104,2.06],[116,.98]])petal(i,i===49?-14:i===95?-7:7,a,(i%7)*.05+.53,i%2?'#225c46':'#799556');
+ if(!leaf){flower(58,3,.76);flower(98,-9,.44)}g.restore()}
+ if(leaf){for(let i=0;i<3;i++){petal(140,40,(i-1)*.9,.88,i===1?'#154c39':'#699471');dot(130+i*10,46+i%2*3,3,'#c99e44')}}else flower(140,36,1.09);
+ return ornaments[leaf]=cv.toDataURL();
+}
+function enhance(body,id,c){
+ const [name,base,accent,paper,symbol]=looks[id];const node=(t,style,tag='span')=>{let e=document.createElement(tag);e.textContent=t;e.style.cssText=style;return e};
+ const line=(color)=>node('','display:inline-block;width:14%;border-bottom:1px solid '+color+';vertical-align:middle;margin:0 6px');
+ function divider(mode){
+ let d=node('','text-align:center;line-height:1;margin:22px auto;color:'+c,'section');
+ if(mode==='leaf'||mode==='kapok'){let im=node('','width:60%;max-width:245px;height:auto;display:inline-block','img');im.src=botanical(mode==='leaf');im.alt=mode==='leaf'?'榕叶分隔花边':'木棉分隔花边';d.append(im)}
+ else if(mode==='cards'){d.append(line('#cabf9f'));[...'♠♥♣♦'].forEach((s,i)=>d.append(node(s,'font:19px Georgia,serif;margin:0 4px;color:'+(i%2?'#ba3930':'#144e40'))));d.append(line('#cabf9f'))}
+ else d.append(line('#8eb7ca'),node('✈','font-size:22px;color:#1a558d'),line('#8eb7ca'));return d
+ }
+ let i=0;
+ for(let el of Array.from(body.children)){
+ let k=el.dataset.part;delete el.dataset.part;
+ if(k==="牌阵"||k==="花枝"||k==="叶脉"){el.replaceWith(divider(({牌阵:'cards',花枝:'kapok',叶脉:'leaf'})[k]));continue}
+ if(k==='拍立得'){
+ el.style.cssText='margin:26px auto;width:92%;box-sizing:border-box;padding:9px 9px 14px;border:1px solid #dfdcd1;box-shadow:3px 5px 0 #e8e3d8;background:white;text-align:center;font:14px/1.6 serif;color:#6f624c';
+ el.querySelectorAll('img').forEach(img=>img.style.margin='0 auto 9px');el.querySelector('br')?.remove();continue
+ }
+ if(k==='便签'||(k==='摘句'&&id!=='plain')){
+ el.style.cssText='margin:32px auto 26px;width:92%;box-sizing:border-box;padding:0 18px 17px;background:'+paper+';border-bottom:2px solid '+accent+'55;color:'+c+';line-height:2;letter-spacing:1px;font-family:STSong,SimSun,serif';
+ el.prepend(node('','display:block;width:74px;height:16px;margin:0 auto 4px;transform:translateY(-7px) rotate(-4deg);background:'+accent+'55;border-left:2px dotted white;border-right:2px dotted white'));continue
+ }
+ if(k==='车票'||(id==='blue'&&k==='场次')){
+ el.style.cssText='padding:0 17px 14px;background:#f1f7fb;color:#214967;border:1px solid #a0b9c9;margin:22px 0;line-height:2';
+ el.prepend(node('深圳   ──────   ✈   ──────   母校','display:block;background:#164b77;color:white;text-align:center;font-weight:700;letter-spacing:2px;margin:0 -17px 14px;padding:7px 0;border-bottom:3px dotted white'));
+ el.append(node('SZ    /    返 校 纪 念 票     ·     非 入 场 凭 证','display:block;border-top:1px dashed #7396aa;color:#547789;text-align:center;font-size:11px;margin-top:10px;padding-top:7px'));continue
+ }
+ if(id==='plain')continue;
+ if(el.localName==='hr'){el.replaceWith(divider(id));continue}
+ if(el.localName==='h2'){
+ let n=++i,num=String(i).padStart(2,'0');let title=kind==='qa'?'Q'+n:num;
+ el.style.cssText='font-size:18px;font-weight:bold;line-height:1.65;margin:34px 0 16px;color:'+c;
+ if(id==='cards'){
+ let tone=n%2?accent:c;let card=node(title,'display:inline-block;border:1px solid '+tone+';border-radius:4px;padding:4px 5px 2px;text-align:center;min-width:21px;font:bold 15px/1.15 Georgia,serif;margin-right:14px;vertical-align:middle;box-shadow:3px 3px 0 #e1d9c6;color:'+tone);
+ card.append(node(['♥','♣','♦','♠'][(n-1)%4],'display:block;font-size:14px'));el.prepend(card)
+ }else if(id==='kapok'){el.style.textAlign='center';el.style.fontFamily='STSong, SimSun, serif';el.style.letterSpacing='2px';el.prepend(node('✿   '+title+'   ✿','display:block;font:italic 16px Georgia,serif;letter-spacing:3px;color:'+accent+';margin-bottom:7px'))}
+ else if(id==='leaf'){el.style.borderBottom='1px solid #bacdbb';el.style.paddingBottom='7px';el.prepend(node(title,'display:inline-block;color:white;background:'+c+';border-radius:14px 0 14px 0;padding:1px 12px;font:italic bold 18px/1.7 Georgia;margin-right:10px'))}
+ else{el.style.borderBottom='1px dashed #95b2c7';el.style.paddingBottom='8px';el.prepend(node('站点 '+title,'font-size:12px;background:'+c+';color:white;display:inline-block;padding:2px 7px;margin-right:9px;border-left:3px dotted white'))}
+ }
+ if(k==='栏目'){
+ el.style.cssText='font-size:13px;line-height:1.7;color:'+c+';letter-spacing:1px;text-align:center;margin:18px 0 15px';
+ el.prepend(node(symbol+'  ','color:'+accent+';font-size:17px'));el.append(node('  '+(id==='cards'?'♦':symbol),'color:'+accent+';font-size:17px'));
+ if(id==='kapok'||id==='leaf'){let deco=divider(id);deco.style.margin='10px auto -12px';el.before(deco)}
+ }
+ if(k==='导语'){
+ el.style.cssText='text-align:center;line-height:2.15;margin:20px auto 28px;padding:8px 5px 18px;font-family:STSong,SimSun,serif;color:'+c+';background:'+paper+';letter-spacing:1px';
+ let bar=divider(id);bar.style.margin='3px auto 7px';if(id==='leaf'||id==='kapok')bar.firstChild.style.width='100px';el.prepend(...[node('','display:block')]);el.firstChild.append(...bar.childNodes)
+ }
+ if(k==='尾注'){el.style.borderTop='0';el.style.paddingTop='0';el.before(divider(id))}
+ if(el.localName==='p'&&el.querySelectorAll('img').length===1&&!k){
+ let img=el.querySelector('img');img.style.boxSizing='border-box';
+ if(id==='cards'){img.style.borderRadius='10px';img.style.padding='4px';img.style.border='1px solid #bda982';img.style.boxShadow='0 3px 0 #e6ddca'}
+ if(id==='leaf')img.style.borderRadius='48px 0 48px 0';
+ if(id==='blue')img.style.border='5px dashed #bbd2e4';
+ if(id==='kapok'){img.style.padding='7px';img.style.border='1px solid #dcb9a1';img.style.boxShadow='4px 4px 0 #f4e2d5'}
+ }
+ }
+}
+function refreshStyles(){
+ $('looks').replaceChildren();$('extras').replaceChildren();
+ for(let [id,[name,c,a,b,s,desc]] of Object.entries(looks)){
+ let btn=document.createElement('button');btn.setAttribute('aria-pressed',id===look);btn.innerHTML='<strong>'+name+'</strong><small>'+desc+'</small>';
+ let demo=document.createElement('div');demo.innerHTML='<h2>返校日记</h2><hr>';enhance(demo,id,c);demo.style.background=b;demo.style.color=c;btn.prepend(demo);
+ btn.onclick=()=>{look=id;theme.value=c;render();$('gallery').close();if(innerWidth<=850&&!document.body.classList.contains('preview'))$('mobile').click();tip('已切换到「'+name+'」，正文保持不变')};$('looks').append(btn)
+ }
+ for(let [k,txt] of Object.entries(motifs)){
+ let b=document.createElement('button');b.textContent=k;
+ let d=document.createElement('div');d.innerHTML='<p data-part="'+k+'"></p>';let p=d.firstChild;
+ if(k==='拍立得')p.innerHTML='<img src="'+art+'" style="width:100%;display:block">校园一角';else p.textContent=k==='便签'?'写给未来的自己':k==='车票'?'深圳站 · 返校专场':'';
+ enhance(d,look,theme.value);b.prepend(d);
+ b.onclick=()=>{let start=src.selectionStart,sel=src.value.slice(start,src.selectionEnd),deco=['花枝','牌阵','叶脉'].includes(k);
+ let v=deco?'':sel||txt;src.setRangeText('\n\n@'+k+(v?'\n'+v:'')+'\n\n',start,deco?start:src.selectionEnd,'end');record();render();$('gallery').close();if(document.body.classList.contains('preview'))$('mobile').click();src.focus();tip('已插入'+k)};$('extras').append(b);
+ }
+}
+$('showStyles').onclick=()=>{refreshStyles();$('gallery').showModal();$('gallery').scrollTop=0};
+
 function loadDraft(){
  const d=read(kind)||(kind==='blank'&&old&&old[0]!==sample?old:[drafts[kind][2],drafts[kind][1],'16px']);
- [src.value,theme.value,size.value]=d;src.scrollTop=view.scrollTop=0;
+ look=Object.hasOwn(looks,d[3])?d[3]:({qa:'cards',notice:'blue',story:'leaf',profile:'kapok',blank:'plain'})[kind];[src.value,theme.value,size.value]=d;src.scrollTop=view.scrollTop=0;
  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind+''));
 }
 for(const [k,[name,color]] of Object.entries(drafts)){
@@ -309,7 +438,7 @@ function decorate(body,c){
   if(el.localName==='h1'){css(el,'font:bold 23px/1.46 system-ui;color:#1b1c1c;margin:0 0 13px;letter-spacing:0');continue}
   if(el.localName==='h2'){
    let base='line-height:1.55;font-size:19px;font-weight:700;margin:30px 0 14px;color:'+c+';';
-   css(el,base);++n;
+   css(el,base);++n;if(look!=='plain')continue;
    if(kind==='qa'){el.prepend(span('Q'+n,'display:inline-block;font:bold italic 27px/1.25 Georgia;color:'+c+';margin-right:12px;border-bottom:3px solid #eeb45d;vertical-align:-2px'))}
    if(kind==='profile')css(el,base+'text-align:center;font-family:STSong,SimSun,serif;letter-spacing:2px;');
    if(kind==='story'){el.prepend(span('现场  /  '+String(n).padStart(2,'0'),label+'font-size:12px;'));css(el,base+'border-top:1px solid '+c+';padding-top:12px')}
@@ -324,7 +453,7 @@ function decorate(body,c){
     pictures.forEach(img=>css(img,'display:inline-block;vertical-align:middle;width:49%;height:auto;margin:0 .5%'));continue
   }
   let first=el.firstChild;if(first?.nodeType!==3)continue;
-  let match=first.data.match(/^@([\u4e00-\u9fa5]+)(?:\s+|$)/);if(!match||!Object.hasOwn(blocks,match[1]))continue;
+  let match=first.data.match(/^@([\u4e00-\u9fa5]+)(?:\s+|$)/);if(!match||(!Object.hasOwn(blocks,match[1])&&!Object.hasOwn(motifs,match[1])))continue;el.dataset.part=match[1];
   let k=match[1];first.data=first.data.slice(match[0].length);if(!first.data)first.remove();if(el.firstChild?.nodeName==='BR')el.firstChild.remove();
   const style={
    '栏目':'font-size:14px;letter-spacing:1px;color:'+c+';margin:0 0 19px',
@@ -361,8 +490,8 @@ function render(){
  if(tag==='a'){if(!/^https?:\/\//i.test(el.getAttribute('href')||''))el.removeAttribute('href');el.target='_blank';el.rel='noopener noreferrer'}
  if(el.matches('blockquote p:last-child'))el.style.margin='0';
  }
- decorate(body,c);out.replaceChildren(body);let count=body.textContent.replace(/\s/g,'').length;$('count').textContent=count+' 字　·　预计阅读 '+Math.ceil(count/350)+' 分钟';
- try{localStorage.setItem(key+kind,JSON.stringify([src.value,c,f]));localStorage.setItem(key+'last',JSON.stringify(kind));savedOK=true;$('saved').innerHTML='<svg class="lucide lucide-check-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 7 17l-5-5" /> <path d="m22 10-7.5 7.5L13 16" /> </svg>已保存到本地'}catch{savedOK=false;$('saved').textContent='未保存，请导出'}
+ decorate(body,c);enhance(body,look,c);out.replaceChildren(body);let count=body.textContent.replace(/\s/g,'').length;$('count').textContent=count+' 字　·　预计阅读 '+Math.ceil(count/350)+' 分钟';
+ try{localStorage.setItem(key+kind,JSON.stringify([src.value,c,f,look]));localStorage.setItem(key+'last',JSON.stringify(kind));savedOK=true;$('saved').innerHTML='<svg class="lucide lucide-check-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 7 17l-5-5" /> <path d="m22 10-7.5 7.5L13 16" /> </svg>已保存到本地'}catch{savedOK=false;$('saved').textContent='未保存，请导出'}
 }
 loadDraft();src.oninput=theme.onchange=size.onchange=render;src.onscroll=()=>ink.scrollTop=src.scrollTop;
 function wrap(l,r='',defaultText='文字'){let a=src.selectionStart,b=src.selectionEnd,v=src.value.slice(a,b)||defaultText;if(l.endsWith(' ')&&a&&src.value[a-1]!=='\n')l='\n'+l;src.focus();src.setRangeText(l+v+r,a,b,'end');src.setSelectionRange(a+l.length,a+l.length+v.length);render()}
